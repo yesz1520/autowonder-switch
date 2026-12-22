@@ -18,6 +18,7 @@ import (
 )
 
 type workflowStep struct {
+	timed       bool
 	ID          json.Number `json:"id"`
 	Name        string
 	RetryBudget int
@@ -31,6 +32,17 @@ func gatedSteps(pkg string, stepHooks bool) ([]workflowStep, error) {
 		return nil, err
 	}
 	defer z.Close()
+	var policy struct{ StageTimingEnabled bool }
+	policyFile, err := z.Open("policy.json")
+	if err == nil {
+		err = json.NewDecoder(policyFile).Decode(&policy)
+		policyFile.Close()
+		if err != nil {
+			return nil, err
+		}
+	} else if !errors.Is(err, fs.ErrNotExist) {
+		return nil, err
+	}
 	f, err := z.Open("sdlc.json")
 	if errors.Is(err, fs.ErrNotExist) {
 		return nil, nil
@@ -59,8 +71,11 @@ func gatedSteps(pkg string, stepHooks bool) ([]workflowStep, error) {
 	if len(doc.Steps) > 0 && start < 0 {
 		return nil, errors.New("workflow current step is missing")
 	}
-	if !gated && !stepHooks || start < 0 {
+	if start < 0 || (!gated && !stepHooks && !policy.StageTimingEnabled) {
 		return nil, nil
+	}
+	for i := start; i < len(doc.Steps); i++ {
+		doc.Steps[i].timed = policy.StageTimingEnabled
 	}
 	return doc.Steps[start:], nil
 }
@@ -162,10 +177,14 @@ func (r *runtime) runWorkflow(ctx context.Context, q *aw.TaskDispatch, pkg strin
 		usage.report(ctx, r.client, q, step, reply.Usage)
 		return reply, err
 	}
+	var active *stepTiming
+	defer func() { active.finish(ctx, true) }()
 	for i, step := range steps {
 		if step.ID == "" {
 			return reply, errors.New("missing workflow step ID")
 		}
+		active = startTiming(q.DispatchID, step, r.report)
+		timing := active
 		current := spec
 		current.Instructions += fmt.Sprintf("\nExecute only workflow step %s (%s) in this turn. The executor advances to the next step after its gate.", step.ID, step.Name)
 		if i < len(steps)-1 {
@@ -182,6 +201,7 @@ func (r *runtime) runWorkflow(ctx context.Context, q *aw.TaskDispatch, pkg strin
 						return harness.Answer{}, err
 					}
 					req.Schema = data
+					defer timing.beginWait("input")()
 					return r.humanRequest(ctx, q.DispatchID, req)
 				}
 			}
@@ -189,7 +209,9 @@ func (r *runtime) runWorkflow(ctx context.Context, q *aw.TaskDispatch, pkg strin
 			if err = h.Run(ctx, "beforeStep", "", fields); err != nil {
 				return reply, err
 			}
+			turnStart := time.Now()
 			reply, err = r.backend.Run(ctx, current, hooks)
+			timing.recordTurn(turnStart)
 			usage.report(ctx, r.client, q, step.ID.String(), reply.Usage)
 			if err == nil {
 				err = h.Run(ctx, "afterStep", "", fields)
@@ -211,7 +233,9 @@ func (r *runtime) runWorkflow(ctx context.Context, q *aw.TaskDispatch, pkg strin
 			if err != nil {
 				return reply, err
 			}
+			endWait := timing.beginWait("approval")
 			answer, err := r.humanRequest(ctx, q.DispatchID, in)
+			endWait()
 			if err != nil {
 				return reply, err
 			}
@@ -225,6 +249,8 @@ func (r *runtime) runWorkflow(ctx context.Context, q *aw.TaskDispatch, pkg strin
 			current.Session, current.Fork = reply.Session, false
 			current.Prompt = "Revise this step according to the review: " + note
 		}
+		active.finish(ctx, false)
+		active = nil
 		spec.Session, spec.Fork = reply.Session, false
 		spec.Prompt = "Continue with the next workflow step in the original work item."
 	}
