@@ -14,7 +14,7 @@ type taskUsage map[usageKey]harness.Usage
 
 // The platform upserts one row per dispatch, step, provider and model. Send
 // cumulative values so a workflow revision and a retried POST both count once.
-func (u taskUsage) report(ctx context.Context, client *aw.Client, dispatch int64, step string, turn *harness.Usage) {
+func (u taskUsage) report(ctx context.Context, client *aw.Client, dispatch *aw.TaskDispatch, step string, turn *harness.Usage) {
 	if turn == nil {
 		return
 	}
@@ -35,7 +35,7 @@ func (u taskUsage) report(ctx context.Context, client *aw.Client, dispatch int64
 			return
 		}
 		if i == 2 || !retryHumanRequest(err) || bounded.Err() != nil {
-			log.Printf("dispatch %d step %s usage: %v", dispatch, step, err)
+			log.Printf("dispatch %d step %s usage: %v", dispatch.DispatchID, step, err)
 			return
 		}
 	}

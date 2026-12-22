@@ -45,7 +45,7 @@ func TestWorkflowHumanRequests(t *testing.T) {
 	}
 	mux := http.NewServeMux()
 	var usageCalls atomic.Int32
-	mux.HandleFunc("POST /api/daemon/tasks/7/usage", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("POST /api/daemon/dispatches/7/usage", func(w http.ResponseWriter, r *http.Request) {
 		var body struct{ Usage []aw.UsageEntry }
 		if err := json.NewDecoder(r.Body).Decode(&body); err != nil || len(body.Usage) != 1 {
 			t.Error("invalid usage")
@@ -106,7 +106,7 @@ func TestWorkflowHumanRequests(t *testing.T) {
 	}
 	backend := &reviewTurn{}
 	r := runtime{client: client, backend: backend}
-	out, err := r.runWorkflow(t.Context(), &aw.TaskDispatch{DispatchID: 7, Attempt: 1}, file, harness.Request{}, harness.Hooks{}, nil, nil)
+	out, err := r.runWorkflow(t.Context(), &aw.TaskDispatch{DispatchID: 7, UsageReportPath: "/api/daemon/dispatches/7/usage", Attempt: 1}, file, harness.Request{}, harness.Hooks{}, nil, nil)
 	if err != nil || out.Text != "draft 3" || backend.calls.Load() != 3 || usageCalls.Load() != 3 {
 		t.Fatalf("result=%+v err=%v", out, err)
 	}
@@ -126,7 +126,7 @@ func TestInstalledCodexDispatchQuestion(t *testing.T) {
 	}
 	var asked, metered atomic.Bool
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path == "/api/daemon/tasks/7/usage" {
+		if r.URL.Path == "/api/daemon/dispatches/7/usage" {
 			var body struct{ Usage []aw.UsageEntry }
 			if err := json.NewDecoder(r.Body).Decode(&body); err != nil || len(body.Usage) != 1 {
 				t.Error("missing usage entry")
@@ -164,7 +164,7 @@ func TestInstalledCodexDispatchQuestion(t *testing.T) {
 		t.Fatal(err)
 	}
 	r := runtime{client: c, backend: codex.Backend{Binary: "codex"}}
-	reply, err := r.runWorkflow(ctx, &aw.TaskDispatch{DispatchID: 7, Attempt: 1}, pkg, harness.Request{Directory: dir, Prompt: "Use request_user_input to ask me which color to use, teal or purple. When the user answers, reply with only their chosen color."}, harness.Hooks{}, nil, nil)
+	reply, err := r.runWorkflow(ctx, &aw.TaskDispatch{DispatchID: 7, UsageReportPath: "/api/daemon/dispatches/7/usage", Attempt: 1}, pkg, harness.Request{Directory: dir, Prompt: "Use request_user_input to ask me which color to use, teal or purple. When the user answers, reply with only their chosen color."}, harness.Hooks{}, nil, nil)
 	if err != nil || !asked.Load() || !metered.Load() || !strings.Contains(strings.ToLower(reply.Text), "teal") {
 		t.Fatalf("asked=%v answer=%q err=%v", asked.Load(), reply.Text, err)
 	}

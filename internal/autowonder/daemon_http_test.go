@@ -21,7 +21,9 @@ func TestDaemonRoutes(t *testing.T) {
 	var m *Memory
 	cases := []operation{
 		{"GET", "/executors/42/environment-variables", "executor", "", func() error { _, e := c.Environment(ctx); return e }},
-		{"POST", "/tasks/71/usage", "executor", "usage", func() error { return c.ReportUsage(ctx, 71, []UsageEntry{{Model: "test"}}) }},
+		{"POST", "/dispatches/71/usage", "executor", "usage", func() error {
+			return c.ReportUsage(ctx, &TaskDispatch{DispatchID: 71, UsageReportPath: "/api/daemon/dispatches/71/usage"}, []UsageEntry{{Model: "test"}})
+		}},
 		{"GET", "workitem-identity", "query", "", func() error { _, e := c.WorkitemIdentity(ctx, 71); return e }},
 		{"GET", "task-data?namespace=n&key=k", "query", "", func() error { _, e := c.GetTaskData(ctx, 71, "n", "k"); return e }},
 		{"GET", "task-data?namespace=n&afterId=2&limit=3", "query", "", func() error { _, e := c.ListTaskData(ctx, 71, "n", 2, 3); return e }},

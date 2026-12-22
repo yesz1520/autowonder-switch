@@ -127,7 +127,7 @@ func runDispatchRoundTrip(t *testing.T, recovery bool) {
 		c.CloseNow()
 	})
 	var usageCalls atomic.Int32
-	mux.HandleFunc("/api/daemon/tasks/1/usage", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/api/daemon/dispatches/1/usage", func(w http.ResponseWriter, r *http.Request) {
 		var req struct{ Usage []aw.UsageEntry }
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil || len(req.Usage) == 0 {
 			t.Error("missing usage")
@@ -225,7 +225,7 @@ func runDispatchRoundTrip(t *testing.T, recovery bool) {
 	if !bytes.Contains(h, []byte("aws-"+provider+"-")) {
 		t.Fatal(string(h))
 	}
-	dispatch := map[string]any{"type": "TASK_DISPATCH", "executorId": 7, "dispatchId": 1, "workitemId": 23, "attempt": 1, "packageId": "p", "downloadUrl": server.URL + "/package", "checksumAlgorithm": "sha256", "checksumScope": "zip_archive", "checksum": fmt.Sprintf("sha256:%x", sha256.Sum256(data))}
+	dispatch := map[string]any{"type": "TASK_DISPATCH", "usageReportPath": "/api/daemon/dispatches/1/usage", "executorId": 7, "dispatchId": 1, "workitemId": 23, "attempt": 1, "packageId": "p", "downloadUrl": server.URL + "/package", "checksumAlgorithm": "sha256", "checksumScope": "zip_archive", "checksum": fmt.Sprintf("sha256:%x", sha256.Sum256(data))}
 	send(dispatch)
 	read("TASK_ACK")
 	var result aw.TaskResult

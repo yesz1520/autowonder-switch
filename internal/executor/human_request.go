@@ -159,7 +159,7 @@ func (r *runtime) runWorkflow(ctx context.Context, q *aw.TaskDispatch, pkg strin
 		if q.SDLCStepID > 0 {
 			step = fmt.Sprint(q.SDLCStepID)
 		}
-		usage.report(ctx, r.client, q.DispatchID, step, reply.Usage)
+		usage.report(ctx, r.client, q, step, reply.Usage)
 		return reply, err
 	}
 	for i, step := range steps {
@@ -190,7 +190,7 @@ func (r *runtime) runWorkflow(ctx context.Context, q *aw.TaskDispatch, pkg strin
 				return reply, err
 			}
 			reply, err = r.backend.Run(ctx, current, hooks)
-			usage.report(ctx, r.client, q.DispatchID, step.ID.String(), reply.Usage)
+			usage.report(ctx, r.client, q, step.ID.String(), reply.Usage)
 			if err == nil {
 				err = h.Run(ctx, "afterStep", "", fields)
 			}

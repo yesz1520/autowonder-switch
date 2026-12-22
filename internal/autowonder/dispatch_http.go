@@ -187,11 +187,18 @@ type UsageEntry struct {
 	Credits          *float64 `json:"credits,omitempty"`
 }
 
-func (c *Client) ReportUsage(ctx context.Context, id int64, entries []UsageEntry) error {
-	if id < 1 {
+func (c *Client) ReportUsage(ctx context.Context, dispatch *TaskDispatch, entries []UsageEntry) error {
+	if dispatch == nil || dispatch.DispatchID < 1 {
 		return errors.New("dispatch ID must be positive")
 	}
-	return c.jsonRequest(ctx, http.MethodPost, "api/daemon/tasks/"+strconv.FormatInt(id, 10)+"/usage", nil, c.token, struct {
+	path := dispatchPath(dispatch.DispatchID, "usage")
+	if dispatch.UsageReportPath != "/"+path {
+		return errors.New("invalid dispatch usage report path")
+	}
+	if len(entries) > 1000 {
+		return errors.New("too many usage entries")
+	}
+	return c.jsonRequest(ctx, http.MethodPost, path, nil, c.token, struct {
 		Usage []UsageEntry `json:"usage"`
 	}{entries}, nil)
 }

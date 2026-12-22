@@ -3,6 +3,7 @@ package autowonder
 import "encoding/json"
 
 type TaskDispatch struct {
+	UsageReportPath            string                `json:"usageReportPath,omitzero"`
 	ExecutorID                 int64                 `json:"executorId,omitzero"`
 	DispatchID                 int64                 `json:"dispatchId,omitzero"`
 	TenantID                   int64                 `json:"tenantId,omitzero"`
