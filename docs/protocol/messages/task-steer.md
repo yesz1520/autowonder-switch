@@ -46,4 +46,4 @@ See [TASK_STEER_ACK](task-steer-ack.md) for the reply fields.
 - [TASK_STEER_ACK](task-steer-ack.md)
 - [terminal_steer_v1](../features/terminal-steer-v1.md)
 
-Message handling in [DispatchGuidanceService.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/dispatch/DispatchGuidanceService.java).
+Message handling in [DispatchGuidanceService.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/dispatch/DispatchGuidanceService.java).

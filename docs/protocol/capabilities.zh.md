@@ -2,7 +2,7 @@
 
 [English](capabilities.md) | 中文
 
-以下列出社区版 1.3.0 执行器协议的能力标识和 WebSocket 消息。
+以下列出社区版 1.4.1 执行器协议的能力标识和 WebSocket 消息。
 
 ## 心跳中的能力标识
 

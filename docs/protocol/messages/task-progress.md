@@ -28,7 +28,7 @@ Identify the dispatch with `dispatchId` and describe progress with `eventType` a
 }
 ```
 
-Version 1.3.0 defines no dedicated WebSocket receipt for this message.
+Version 1.4.1 defines no dedicated WebSocket receipt for this message.
 
 ## Structured events
 
@@ -47,10 +47,11 @@ Send the event kind in `eventType` and a description in `message`, either at the
 }
 ```
 
-The `eventId` identifies a replay, `seq` is the event sequence number, and `message` is human-readable. [DispatchService.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/dispatch/DispatchService.java)
+The `eventId` identifies a replay, `seq` is the event sequence number, and `message` is human-readable. [DispatchService.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/dispatch/DispatchService.java)
 
 ## Related protocol
 
+- [Workflow stage timing](step-timing.md)
 - [Accept a dispatch](../tasks/dispatch.md)
 
-Message handling in [InboundFrameRouter.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/websocket/InboundFrameRouter.java).
+Message handling in [InboundFrameRouter.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/websocket/InboundFrameRouter.java).

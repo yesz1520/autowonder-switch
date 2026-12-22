@@ -51,8 +51,8 @@ curl -X POST 'https://platform.example/api/daemon/dispatches/701/checkpoint?toke
 
 The checkpoint file limit is 50 MiB. An empty or oversized file, or a nonpositive sequence number, yields HTTP 400.
 
-Scalar form parameters can also be sent in the query string. Send the file as the multipart `checkpoint` part. A retry with the same dispatch and `checkpointSeq` must contain identical bytes or the server returns HTTP 409. To include checkpoint metadata, put `checkpoint.json` at the root of a tar.gz archive. [DispatchCheckpointService.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/dispatch/DispatchCheckpointService.java)
+Scalar form parameters can also be sent in the query string. Send the file as the multipart `checkpoint` part. A retry with the same dispatch and `checkpointSeq` must contain identical bytes or the server returns HTTP 409. To include checkpoint metadata, put `checkpoint.json` at the root of a tar.gz archive. [DispatchCheckpointService.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/dispatch/DispatchCheckpointService.java)
 
 ## Source
 
-Handles the request and builds the response. [DaemonCheckpointController.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/dispatch/DaemonCheckpointController.java)
+Handles the request and builds the response. [DaemonCheckpointController.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/dispatch/DaemonCheckpointController.java)

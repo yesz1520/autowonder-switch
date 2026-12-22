@@ -4,11 +4,11 @@ English | [中文](README.zh.md)
 
 The executor opens a WebSocket to AutoWonder. The platform sends dispatches over this connection; the executor acknowledges them, reports progress and returns results. Task packages are downloaded via signed URLs. Artifacts and checkpoints are uploaded over HTTP.
 
-Version: [Community 1.3.0](https://github.com/aliyun/alibabacloud-autowonder/releases/tag/1.3.0)
+Version: [Community 1.4.1](https://github.com/aliyun/alibabacloud-autowonder/releases/tag/1.4.1)
 
-Date: November 23, 2026
+Date: November 26, 2026
 
-Commit: [0a58555](https://github.com/aliyun/alibabacloud-autowonder/commit/0a585550f1d2369f73b2b8b620c206d8f5ec1e57)
+Commit: [7856cd9](https://github.com/aliyun/alibabacloud-autowonder/commit/7856cd951f3e4b5cbe61286f09691b63a07fa0d7)
 
 ## Follow one task
 

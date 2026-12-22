@@ -4,11 +4,11 @@
 
 执行器通过 WebSocket 连接 AutoWonder。平台发送派单，执行器确认接单、上报进度并返回结果。任务包通过签名 URL 下载，产物和检查点通过 HTTP 上传。
 
-版本：[社区版 1.3.0](https://github.com/aliyun/alibabacloud-autowonder/releases/tag/1.3.0)
+版本：[社区版 1.4.1](https://github.com/aliyun/alibabacloud-autowonder/releases/tag/1.4.1)
 
-时间：2026 年 11 月 23 日
+时间：2026 年 11 月 26 日
 
-提交：[0a58555](https://github.com/aliyun/alibabacloud-autowonder/commit/0a585550f1d2369f73b2b8b620c206d8f5ec1e57)
+提交：[7856cd9](https://github.com/aliyun/alibabacloud-autowonder/commit/7856cd951f3e4b5cbe61286f09691b63a07fa0d7)
 
 ## 跟一张派单走一遍
 

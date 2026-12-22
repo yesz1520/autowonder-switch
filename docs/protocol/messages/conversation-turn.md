@@ -80,4 +80,4 @@ See [CONVERSATION_TURN_ACK](conversation-turn-ack.md) for the reply fields.
 - [ARTIFACT_OUTPUT_V1](../features/artifact-output-v1.md)
 - [ACTION_PLAN_V1](../features/action-plan-v1.md)
 
-Message handling in [WsConversationTransport.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/websocket/WsConversationTransport.java).
+Message handling in [WsConversationTransport.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/websocket/WsConversationTransport.java).

@@ -53,9 +53,9 @@ Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
 
 ## 相关源码
 
-- 解析连接参数并发送关闭帧。 [ExecutorWsEndpoint.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/websocket/ExecutorWsEndpoint.java)
-- 校验执行器 ID 和令牌。 [ExecutorWsAuthenticator.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/websocket/ExecutorWsAuthenticator.java)
-- 登记执行器当前的会话 ID。 [PresenceManager.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/websocket/PresenceManager.java)
-- 同一执行器重新连接时，关闭本节点上的旧连接。 [SessionRegistry.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/websocket/SessionRegistry.java)
-- 从握手请求头读取接入 IP。 [ClientIpResolver.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/websocket/ClientIpResolver.java)
-- 清理主机名并记录最近接入的 IP 和主机名。 [ExecutorService.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/executor/ExecutorService.java)
+- 解析连接参数并发送关闭帧。 [ExecutorWsEndpoint.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/websocket/ExecutorWsEndpoint.java)
+- 校验执行器 ID 和令牌。 [ExecutorWsAuthenticator.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/websocket/ExecutorWsAuthenticator.java)
+- 登记执行器当前的会话 ID。 [PresenceManager.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/websocket/PresenceManager.java)
+- 同一执行器重新连接时，关闭本节点上的旧连接。 [SessionRegistry.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/websocket/SessionRegistry.java)
+- 从握手请求头读取接入 IP。 [ClientIpResolver.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/websocket/ClientIpResolver.java)
+- 清理主机名并记录最近接入的 IP 和主机名。 [ExecutorService.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/executor/ExecutorService.java)

@@ -48,4 +48,4 @@ See [EXECUTOR_UPGRADE_RESULT_ACK](executor-upgrade-result-ack.md) for the reply 
 - [EXECUTOR_UPGRADE_RESULT_ACK](executor-upgrade-result-ack.md)
 - [EXECUTOR_UPDATE_V1](../features/executor-update-v1.md)
 
-Message handling in [ExecutorUpdateService.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/executor/ExecutorUpdateService.java).
+Message handling in [ExecutorUpdateService.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/executor/ExecutorUpdateService.java).

@@ -30,10 +30,10 @@
 }
 ```
 
-1.3.0 未为此消息定义单独的 WebSocket 回执。
+1.4.1 未为此消息定义单独的 WebSocket 回执。
 
 ## 相关协议
 
 - [WORKITEM_WORKSPACE_CLEANUP](../features/workitem-workspace-cleanup.zh.md)
 
-消息处理见[WsWorkspaceCleanupTransport.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/workspace/WsWorkspaceCleanupTransport.java)。
+消息处理见[WsWorkspaceCleanupTransport.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/workspace/WsWorkspaceCleanupTransport.java)。

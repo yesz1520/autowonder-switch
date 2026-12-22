@@ -28,7 +28,7 @@
 }
 ```
 
-1.3.0 未为此消息定义单独的 WebSocket 回执。
+1.4.1 未为此消息定义单独的 WebSocket 回执。
 
 ## 结构化事件
 
@@ -47,10 +47,12 @@
 }
 ```
 
-`eventId` 用于识别重复上报，`seq` 是事件序号，`message` 是可读说明。 [DispatchService.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/dispatch/DispatchService.java)
+`eventId` 用于识别重复上报，`seq` 是事件序号，`message` 是可读说明。 [DispatchService.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/dispatch/DispatchService.java)
 
 ## 相关协议
 
+- [工作流阶段计时](step-timing.zh.md)
+
 - [接收派单](../tasks/dispatch.zh.md)
 
-消息处理见[InboundFrameRouter.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/websocket/InboundFrameRouter.java)。
+消息处理见[InboundFrameRouter.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/websocket/InboundFrameRouter.java)。

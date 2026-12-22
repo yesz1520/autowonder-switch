@@ -44,4 +44,4 @@ See [TASK_PAUSED](task-paused.md) for the reply fields.
 - [TASK_PAUSE_FAILED](task-pause-failed.md)
 - [Pause and recovery](../tasks/recovery.md)
 
-Message handling in [WsDispatchControlTransport.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/websocket/WsDispatchControlTransport.java).
+Message handling in [WsDispatchControlTransport.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/websocket/WsDispatchControlTransport.java).

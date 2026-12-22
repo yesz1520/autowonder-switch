@@ -21,4 +21,4 @@ Advertise support for reading lightweight checkpoints on resume.
 
 - [Pause and recovery](../tasks/recovery.md)
 
-Capability implementation in [DispatchService.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/dispatch/DispatchService.java).
+Capability implementation in [DispatchService.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/dispatch/DispatchService.java).

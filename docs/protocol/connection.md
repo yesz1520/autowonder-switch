@@ -53,9 +53,9 @@ Once connected, the executor sends its [heartbeat](heartbeat.md). The heartbeat 
 
 ## Source files
 
-- Parses connection parameters and sends close frames. [ExecutorWsEndpoint.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/websocket/ExecutorWsEndpoint.java)
-- Validates the executor ID and token. [ExecutorWsAuthenticator.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/websocket/ExecutorWsAuthenticator.java)
-- Records the current session ID for the executor. [PresenceManager.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/websocket/PresenceManager.java)
-- Closes the previous connection on the same node when an executor reconnects. [SessionRegistry.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/websocket/SessionRegistry.java)
-- Reads the client IP from the handshake headers. [ClientIpResolver.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/websocket/ClientIpResolver.java)
-- Sanitizes the hostname and records the last connection’s IP and hostname. [ExecutorService.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/executor/ExecutorService.java)
+- Parses connection parameters and sends close frames. [ExecutorWsEndpoint.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/websocket/ExecutorWsEndpoint.java)
+- Validates the executor ID and token. [ExecutorWsAuthenticator.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/websocket/ExecutorWsAuthenticator.java)
+- Records the current session ID for the executor. [PresenceManager.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/websocket/PresenceManager.java)
+- Closes the previous connection on the same node when an executor reconnects. [SessionRegistry.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/websocket/SessionRegistry.java)
+- Reads the client IP from the handshake headers. [ClientIpResolver.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/websocket/ClientIpResolver.java)
+- Sanitizes the hostname and records the last connection’s IP and hostname. [ExecutorService.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/executor/ExecutorService.java)

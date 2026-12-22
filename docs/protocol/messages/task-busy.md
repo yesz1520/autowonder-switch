@@ -24,10 +24,10 @@ Return `dispatchId` when unable to accept the dispatch. The optional `reason` de
 }
 ```
 
-Version 1.3.0 defines no dedicated WebSocket receipt for this message.
+Version 1.4.1 defines no dedicated WebSocket receipt for this message.
 
 ## Related protocol
 
 - [TASK_DISPATCH](task-dispatch.md)
 
-Message handling in [InboundFrameRouter.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/websocket/InboundFrameRouter.java).
+Message handling in [InboundFrameRouter.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/websocket/InboundFrameRouter.java).

@@ -50,4 +50,4 @@ See [QODER_MODEL_CATALOG_RESULT](qoder-model-catalog-result.md) for the reply fi
 - [QODER_MODEL_CATALOG_RESULT](qoder-model-catalog-result.md)
 - [QODER_MODEL_CATALOG_V1](../features/qoder-model-catalog-v1.md)
 
-Message handling in [ProviderModelCatalogService.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/executor/ProviderModelCatalogService.java).
+Message handling in [ProviderModelCatalogService.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/executor/ProviderModelCatalogService.java).

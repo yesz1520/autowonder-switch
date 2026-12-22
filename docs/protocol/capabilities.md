@@ -2,7 +2,7 @@
 
 English | [中文](capabilities.zh.md)
 
-This index covers executor capabilities and WebSocket messages in Community 1.3.0.
+This index covers executor capabilities and WebSocket messages in Community 1.4.1.
 
 ## Heartbeat capabilities
 

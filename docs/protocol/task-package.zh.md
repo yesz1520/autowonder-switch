@@ -30,4 +30,4 @@
 
 任务正文在 `workitem.md`。仓库列表在 `repos.json` 的 `repos` 字段。执行权限在 `policy.json` 的 `allowCommit`、`allowPush` 和 `allowNetwork` 字段。包内还可能有 `sdlc.json`、`roster.json` 和 `hooks.json`。
 
-生成 ZIP 与逐文件摘要。 [TaskPackager.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/taskpackage/TaskPackager.java)
+生成 ZIP 与逐文件摘要。 [TaskPackager.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/taskpackage/TaskPackager.java)

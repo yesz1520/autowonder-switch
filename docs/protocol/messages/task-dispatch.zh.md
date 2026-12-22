@@ -24,6 +24,7 @@
 | `checksumScope` | 字符串 |  | 摘要覆盖的内容，此值表示整个 ZIP。 |
 | `checksum` | 字符串 |  | 任务包的 SHA-256 摘要。 |
 | `artifactUploadPath` | 字符串 |  | 上传产物的 HTTP 路径。 |
+| `usageReportPath` | 字符串 | | 本次派单的[用量上报地址](../http/usage.zh.md)。 |
 | `checkpointUploadPath` | 字符串 |  | 上传检查点的 HTTP 路径。 |
 | `packageRefreshPath` | 字符串 |  | 刷新任务包下载地址的 HTTP 路径。 |
 | `sdlcStepId` | 整数 |  | 本次派单对应的流程步骤 ID。 |
@@ -77,6 +78,7 @@
   "checksumAlgorithm": "sha256",
   "checksumScope": "zip_archive",
   "checksum": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "usageReportPath": "/api/daemon/dispatches/701/usage",
   "artifactUploadPath": "/api/daemon/dispatches/701/artifacts",
   "checkpointUploadPath": "/api/daemon/dispatches/701/checkpoint",
   "packageRefreshPath": "/api/daemon/dispatches/701/package-url"
@@ -96,7 +98,7 @@
 
 ## 读取任务包
 
-从 `downloadUrl` 下载 ZIP。校验 `size`、`checksumAlgorithm`、`checksumScope` 和 `checksum`；1.3.0 使用 `sha256` 算法，对 `zip_archive` 求摘要，摘要带 `sha256:` 前缀。帧也保留 `md5`。链接过期后，带执行器令牌向 `packageRefreshPath` 发 POST；从响应取 `downloadUrl` 和 `expiresInSeconds`，重新下载后仍须校验。
+从 `downloadUrl` 下载 ZIP。校验 `size`、`checksumAlgorithm`、`checksumScope` 和 `checksum`；1.4.1 使用 `sha256` 算法，对 `zip_archive` 求摘要，摘要带 `sha256:` 前缀。帧也保留 `md5`。链接过期后，带执行器令牌向 `packageRefreshPath` 发 POST；从响应取 `downloadUrl` 和 `expiresInSeconds`，重新下载后仍须校验。
 
 读包内 `manifest.json`（`schemaVersion: autoWonder.taskPackage.v1`）和逐文件摘要 `fileDigests`。清单里的 ID 可以是十进制字符串，外层帧里的 ID 是 JSON 整数。按本次包内的仓库、工具、技能、hook 和策略准备环境。签名包还会给出 `issuer`、`signatureRef`、`signatureAlgorithm`、`signature`、`signaturePublicKey`、`expiresAt`；对应能力为 `TASK_PACKAGE_SIGNATURE_V1`。
 
@@ -120,4 +122,4 @@
 - [DEBUG_LOG_V1](../features/debug-log-v1.zh.md)
 - [DISPATCH_REQUESTS_V1](../features/dispatch-requests-v1.zh.md)
 
-消息处理见[TaskDispatchFrame.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/websocket/frame/TaskDispatchFrame.java)、[WsDispatchTransport.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/websocket/WsDispatchTransport.java)。
+消息处理见[TaskDispatchFrame.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/websocket/frame/TaskDispatchFrame.java)、[WsDispatchTransport.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/websocket/WsDispatchTransport.java)。

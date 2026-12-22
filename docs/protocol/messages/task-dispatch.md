@@ -24,6 +24,7 @@ The platform identifies the dispatch by `dispatchId` and its recipient by `execu
 | `checksumScope` | String |  | Digest scope. This value covers the complete ZIP. |
 | `checksum` | String |  | SHA-256 digest of the package. |
 | `artifactUploadPath` | String |  | HTTP path for artifacts. |
+| `usageReportPath` | String | | [Usage report endpoint](../http/usage.md) for this dispatch. |
 | `checkpointUploadPath` | String |  | HTTP path for checkpoint. |
 | `packageRefreshPath` | String |  | HTTP path for package-url. |
 | `sdlcStepId` | Integer |  | Workflow step associated with the dispatch. |
@@ -77,6 +78,7 @@ The platform identifies the dispatch by `dispatchId` and its recipient by `execu
   "checksumAlgorithm": "sha256",
   "checksumScope": "zip_archive",
   "checksum": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "usageReportPath": "/api/daemon/dispatches/701/usage",
   "artifactUploadPath": "/api/daemon/dispatches/701/artifacts",
   "checkpointUploadPath": "/api/daemon/dispatches/701/checkpoint",
   "packageRefreshPath": "/api/daemon/dispatches/701/package-url"
@@ -96,7 +98,7 @@ See [TASK_ACK](task-ack.md) for the reply fields.
 
 ## Read the task package
 
-Download the ZIP from `downloadUrl`. Check `size`, `checksumAlgorithm`, `checksumScope` and `checksum`; 1.3.0 sends `sha256`, `zip_archive` and a `sha256:`-prefixed digest. The frame also carries `md5`. If the URL expires, POST to `packageRefreshPath` with the executor token. The response contains `downloadUrl` and `expiresInSeconds`. Verify the bytes after downloading from the new URL.
+Download the ZIP from `downloadUrl`. Check `size`, `checksumAlgorithm`, `checksumScope` and `checksum`; 1.4.1 sends `sha256`, `zip_archive` and a `sha256:`-prefixed digest. The frame also carries `md5`. If the URL expires, POST to `packageRefreshPath` with the executor token. The response contains `downloadUrl` and `expiresInSeconds`. Verify the bytes after downloading from the new URL.
 
 Read `manifest.json` (`schemaVersion: autoWonder.taskPackage.v1`) and its `fileDigests`. Manifest IDs may be decimal strings while the dispatch frame uses JSON integers. Read the task’s actual context: repositories, tools, skills, hooks and policy can vary by package. Signed packages also supply `issuer`, `signatureRef`, `signatureAlgorithm`, `signature`, `signaturePublicKey` and `expiresAt`. The corresponding capability is `TASK_PACKAGE_SIGNATURE_V1`.
 
@@ -120,4 +122,4 @@ For archive contents and per-file digests see [Task package manifest](../task-pa
 - [DEBUG_LOG_V1](../features/debug-log-v1.md)
 - [DISPATCH_REQUESTS_V1](../features/dispatch-requests-v1.md)
 
-Message handling in [TaskDispatchFrame.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/websocket/frame/TaskDispatchFrame.java) and [WsDispatchTransport.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/websocket/WsDispatchTransport.java).
+Message handling in [TaskDispatchFrame.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/websocket/frame/TaskDispatchFrame.java) and [WsDispatchTransport.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/websocket/WsDispatchTransport.java).

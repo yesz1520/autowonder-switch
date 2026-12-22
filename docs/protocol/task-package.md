@@ -30,4 +30,4 @@ The excerpt shows the identification and verification fields. The digest is illu
 
 Read the task from `workitem.md`, repository definitions from `repos.json` under `repos`, and permissions from `allowCommit`, `allowPush` and `allowNetwork` in `policy.json`. The archive can also include `sdlc.json`, `roster.json` and `hooks.json`.
 
-Builds the ZIP and its per-file digest map. [TaskPackager.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/taskpackage/TaskPackager.java)
+Builds the ZIP and its per-file digest map. [TaskPackager.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/taskpackage/TaskPackager.java)

@@ -22,4 +22,4 @@ Allows additional instructions during a dispatch. Return the outcome for the sup
 - [TASK_STEER](../messages/task-steer.md)
 - [TASK_STEER_ACK](../messages/task-steer-ack.md)
 
-Capability implementation in [DispatchGuidanceService.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/dispatch/DispatchGuidanceService.java).
+Capability implementation in [DispatchGuidanceService.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/dispatch/DispatchGuidanceService.java).

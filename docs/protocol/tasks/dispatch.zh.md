@@ -11,4 +11,6 @@
 - [报告忙碌](../messages/task-busy.zh.md)
 - [刷新任务包下载地址](../http/package-url.zh.md)
 - [上报进度](../messages/task-progress.zh.md)
+- [上报模型用量](../http/usage.zh.md)
+- [工作流阶段计时](../messages/step-timing.zh.md)
 - [TASK_RESULT](../messages/task-result.zh.md)

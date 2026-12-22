@@ -51,8 +51,8 @@ curl -X POST 'https://platform.example/api/daemon/dispatches/701/checkpoint?toke
 
 检查点文件最大为 50 MiB。检查点为空、超过大小限制或序号非正数时返回 HTTP 400。
 
-普通表单参数也可放在查询字符串中，文件仍用 multipart 的 `checkpoint` 字段传送。相同派单、相同 `checkpointSeq` 重传时必须保持字节一致，否则返回 HTTP 409。需要随检查点上报元数据时，将 `checkpoint.json` 放在 tar.gz 归档根目录。 [DispatchCheckpointService.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/dispatch/DispatchCheckpointService.java)
+普通表单参数也可放在查询字符串中，文件仍用 multipart 的 `checkpoint` 字段传送。相同派单、相同 `checkpointSeq` 重传时必须保持字节一致，否则返回 HTTP 409。需要随检查点上报元数据时，将 `checkpoint.json` 放在 tar.gz 归档根目录。 [DispatchCheckpointService.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/dispatch/DispatchCheckpointService.java)
 
 ## 相关源码
 
-处理请求并生成响应。 [DaemonCheckpointController.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/dispatch/DaemonCheckpointController.java)
+处理请求并生成响应。 [DaemonCheckpointController.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/dispatch/DaemonCheckpointController.java)

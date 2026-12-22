@@ -43,4 +43,4 @@ HTTP 404 表示派单不存在，409 表示当前状态不允许认领，401 表
 
 ## 相关源码
 
-处理请求并生成响应。 [DaemonRecoveryClaimController.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/dispatch/DaemonRecoveryClaimController.java)
+处理请求并生成响应。 [DaemonRecoveryClaimController.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/dispatch/DaemonRecoveryClaimController.java)

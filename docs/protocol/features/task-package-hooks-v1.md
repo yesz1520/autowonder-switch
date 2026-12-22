@@ -4,7 +4,7 @@ English | [中文](task-package-hooks-v1.zh.md)
 
 Heartbeat capability identifier: `TASK_PACKAGE_HOOKS_V1`.
 
-Supports hooks declared in the task package. In 1.3.0 an executor can still receive a package with ordinary hooks without advertising this feature.
+Supports hooks declared in the task package. In 1.4.1 an executor can still receive a package with ordinary hooks without advertising this feature.
 
 ## Example declaration
 
@@ -21,4 +21,4 @@ Supports hooks declared in the task package. In 1.3.0 an executor can still rece
 
 - [Accept a dispatch](../tasks/dispatch.md)
 
-Capability implementation in [WsDispatchTransport.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/websocket/WsDispatchTransport.java).
+Capability implementation in [WsDispatchTransport.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/websocket/WsDispatchTransport.java).

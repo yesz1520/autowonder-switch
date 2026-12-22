@@ -39,4 +39,4 @@
 - [CONVERSATION_ELICITATION_REPLY](conversation-elicitation-reply.zh.md)
 - [CONVERSATION_ANSWER_DELIVERY_V1](../features/conversation-answer-delivery-v1.zh.md)
 
-消息处理见[ConversationAnswerDeliveryService.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/conversation/ConversationAnswerDeliveryService.java)。
+消息处理见[ConversationAnswerDeliveryService.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/conversation/ConversationAnswerDeliveryService.java)。

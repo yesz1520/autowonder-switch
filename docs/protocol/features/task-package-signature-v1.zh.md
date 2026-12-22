@@ -32,10 +32,10 @@ autowonder.taskPackage.signature.v1
 sha256:{archiveSha256Hex}
 ```
 
-算法标识为 `ed25519`。`signaturePublicKey` 是 Base64 编码的 DER 公钥（SubjectPublicKeyInfo），`signatureRef` 是 `sha256:` 加该 DER 的 SHA-256 十六进制摘要。将 `signature` 从 Base64 解码后，用公钥验证上述字节。 [TaskPackageSigner.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/taskpackage/TaskPackageSigner.java) · [ObjectStorageConfig.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/storage/ObjectStorageConfig.java) · [TaskPackager.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/taskpackage/TaskPackager.java)
+算法标识为 `ed25519`。`signaturePublicKey` 是 Base64 编码的 DER 公钥（SubjectPublicKeyInfo），`signatureRef` 是 `sha256:` 加该 DER 的 SHA-256 十六进制摘要。将 `signature` 从 Base64 解码后，用公钥验证上述字节。 [TaskPackageSigner.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/taskpackage/TaskPackageSigner.java) · [ObjectStorageConfig.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/storage/ObjectStorageConfig.java) · [TaskPackager.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/taskpackage/TaskPackager.java)
 
 ## 相关协议
 
 - [接收派单](../tasks/dispatch.zh.md)
 
-能力定义与使用见[WsDispatchTransport.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/websocket/WsDispatchTransport.java)。
+能力定义与使用见[WsDispatchTransport.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/websocket/WsDispatchTransport.java)。

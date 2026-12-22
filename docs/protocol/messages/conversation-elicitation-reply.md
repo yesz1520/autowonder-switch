@@ -67,4 +67,4 @@ See [CONVERSATION_ELICITATION_REPLY_ACK](conversation-elicitation-reply-ack.md) 
 - [CONVERSATION_ACP_INTERACTION_V1](../features/conversation-acp-interaction-v1.md)
 - [CONVERSATION_ANSWER_DELIVERY_V1](../features/conversation-answer-delivery-v1.md)
 
-Message handling in [WsConversationTransport.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/websocket/WsConversationTransport.java).
+Message handling in [WsConversationTransport.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/websocket/WsConversationTransport.java).

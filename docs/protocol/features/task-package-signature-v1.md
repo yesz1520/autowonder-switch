@@ -32,10 +32,10 @@ autowonder.taskPackage.signature.v1
 sha256:{archiveSha256Hex}
 ```
 
-The algorithm identifier is `ed25519`. Decode `signaturePublicKey` from Base64 to DER SubjectPublicKeyInfo. The `signatureRef` value is `sha256:` plus the hex SHA-256 of that DER. Decode `signature` from Base64 and verify it over the bytes above. [TaskPackageSigner.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/taskpackage/TaskPackageSigner.java) · [ObjectStorageConfig.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/storage/ObjectStorageConfig.java) · [TaskPackager.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/taskpackage/TaskPackager.java)
+The algorithm identifier is `ed25519`. Decode `signaturePublicKey` from Base64 to DER SubjectPublicKeyInfo. The `signatureRef` value is `sha256:` plus the hex SHA-256 of that DER. Decode `signature` from Base64 and verify it over the bytes above. [TaskPackageSigner.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/taskpackage/TaskPackageSigner.java) · [ObjectStorageConfig.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/storage/ObjectStorageConfig.java) · [TaskPackager.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/taskpackage/TaskPackager.java)
 
 ## Related protocol
 
 - [Accept a dispatch](../tasks/dispatch.md)
 
-Capability implementation in [WsDispatchTransport.java](https://github.com/aliyun/alibabacloud-autowonder/blob/0a585550f1d2369f73b2b8b620c206d8f5ec1e57/src/main/java/com/aliyun/autowonder/websocket/WsDispatchTransport.java).
+Capability implementation in [WsDispatchTransport.java](https://github.com/aliyun/alibabacloud-autowonder/blob/7856cd951f3e4b5cbe61286f09691b63a07fa0d7/src/main/java/com/aliyun/autowonder/websocket/WsDispatchTransport.java).
